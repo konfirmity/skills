@@ -1,0 +1,24 @@
+{
+  "$schema": "https://code.claude.com/schemas/marketplace.json",
+  "name": "konfirmity",
+  "description": "Agent skills for security and compliance work, maintained by Konfirmity.",
+  "owner": {
+    "name": "Konfirmity",
+    "url": "https://www.konfirmity.com"
+  },
+  "plugins": [
+    {
+      "name": "konfirmity",
+      "source": "./",
+      "description": "Agent skills for security and compliance work, maintained by Konfirmity.",
+      "author": {
+        "name": "Konfirmity",
+        "url": "https://www.konfirmity.com"
+      },
+      "homepage": "https://www.konfirmity.com",
+      "repository": "https://github.com/konfirmity/skills",
+      "license": "Apache-2.0",
+      "keywords": ["security", "compliance", "audit", "soc2", "iso27001", "hipaa"]
+    }
+  ]
+}

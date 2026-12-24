@@ -1,0 +1,14 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "konfirmity",
+  "version": "0.1.0",
+  "description": "Agent skills for security and compliance work, maintained by Konfirmity.",
+  "author": {
+    "name": "Konfirmity",
+    "url": "https://www.konfirmity.com"
+  },
+  "homepage": "https://www.konfirmity.com",
+  "repository": "https://github.com/konfirmity/skills",
+  "license": "Apache-2.0",
+  "keywords": ["security", "compliance", "audit", "soc2", "iso27001", "hipaa"]
+}

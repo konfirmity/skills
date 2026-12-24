@@ -1,0 +1,20 @@
+{
+  "name": "konfirmity",
+  "interface": {
+    "displayName": "Konfirmity"
+  },
+  "plugins": [
+    {
+      "name": "konfirmity",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/konfirmity/skills.git"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Security"
+    }
+  ]
+}
