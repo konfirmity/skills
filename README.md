@@ -54,7 +54,9 @@ Clone this repository and copy any folder from `skills/` into your agent's skill
 
 Skills load on demand: when a request matches a skill's description, the agent reads that skill and follows it.
 
-No skills have been published yet. Each one will be listed here when it lands.
+| Skill | Use it when |
+| ----- | ----------- |
+| [`pr-security-review`](skills/pr-security-review/SKILL.md) | A pull request is about to merge and you want it checked for security, privacy and ethical problems, with a verdict of BLOCK, NEEDS APPROVAL or PASS, or INCOMPLETE when it could not review the whole change. Works on request or as a CI merge gate, and applies your project's own policies on top of a general baseline. |
 
 ## Repository layout
 
