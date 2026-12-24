@@ -78,6 +78,8 @@ D2-sensitive-log    ((log(ger|ging)?|console|print(ln|f)?!?|sentry|capture_?(mes
 D5-third-party      (api\.openai\.com|api\.anthropic\.com|generativelanguage\.googleapis|api\.mistral\.ai|api\.cohere|api\.groq\.com|api\.together\.|replicate\.com|huggingface\.co|deepgram|elevenlabs|assemblyai|datadoghq|newrelic|sentry\.io|intercom)
 D7-safeguard-off    ((redact|mask|anonymi[sz]|scrub|consent)[a-z_]*["']?[[:space:]]*[:=][[:space:]]*(false|0|"off"|'off'|none|null)\b|(skip|disable|bypass|no)_?(redact|mask|consent|scrub|anonymi[sz]))
 E1-injection        (pickle\.loads?\(|yaml\.load\(|shell[[:space:]]*=[[:space:]]*True|os\.system\(|\beval\(|dangerouslySetInnerHTML|\.innerHTML[[:space:]]*=|(execute|query|raw)\([[:space:]]*f["']|(SELECT|INSERT|UPDATE|DELETE)[[:space:]][^;]*["'][[:space:]]*(\+|%|\.format\())
+E9-token-check      (verify_(exp|aud|iss)["']?[[:space:]]*[:=][[:space:]]*false|ignoreExpiration["']?[[:space:]]*[:=][[:space:]]*true|algorithms?["']?[[:space:]]*[:=][[:space:]]*\[?[[:space:]]*["']none["']|\bjwt\.decode\(|http_?only["']?[[:space:]]*[:=][[:space:]]*false)
+E11-cross-origin    (Access-Control-Allow-Origin["']?[[:space:]]*[,:=][^;]*(req(uest)?\.|\borigin\b)|Access-Control-Allow-Credentials|\bcors\(\)|origin["']?[[:space:]]*:[[:space:]]*true|allow_origins[[:space:]]*=[[:space:]]*\[[[:space:]]*["']\*)
 F1-install-source   ((curl|wget)[[:space:]][^|]*\|[[:space:]]*(sudo[[:space:]]+)?(ba|z)?sh\b|pip3?[[:space:]]+install[[:space:]][^#]*(--extra-index-url|--index-url|--trusted-host|git\+|https?://)|"[^"]+"[[:space:]]*:[[:space:]]*"(git\+|github:|\*"|latest"))
 F2-gates-off        ((continue-on-error|allow_failure)[[:space:]]*:[[:space:]]*true|--no-verify|\|\|[[:space:]]*true[[:space:]]*$|skip[-_](scan|sast|security|tests?)|--exit-code[[:space:]]+0|#[[:space:]]*nosec|nosemgrep|NOSONAR|gitleaks:allow|trivy:ignore|checkov:skip|tfsec:ignore)
 F3-workflow         (pull_request_target|permissions:[[:space:]]*write-all|uses:[[:space:]]*[^@[:space:]]+@(v[0-9][^[:space:]]*|[0-9]+(\.[0-9]+)*|main|master|latest|stable)([[:space:]]|$)|\$\{\{[[:space:]]*github\.(head_ref|event\.(issue|pull_request|comment|review)\.(title|body)))
@@ -85,6 +87,9 @@ G1-preticked        ((defaultChecked|checked[[:space:]]*[=:][[:space:]]*\{?["']?
 G1-preticked        (<input[^>]*[[:space:]]checked([[:space:]>=/]|$))
 G2-tracking         (googletagmanager|google-analytics|gtag\(|fbq\(|connect\.facebook\.net|clarity\.ms|hotjar|fullstory|logrocket|mixpanel|@amplitude/|amplitude\.com|amplitude-js|segment\.(io|com)|posthog|fingerprintjs|sendBeacon)
 G3-training         ((train|fine_?tune|finetune)[a-z_]*\(.*(user|customer|prod|conversation|transcript|message))
+H5-mcp-server       (mcpServers|FastMCP\(|McpServer\(|new[[:space:]]+MCPClient|modelcontextprotocol)
+H6-model-source     (trust_remote_code["']?[[:space:]]*[:=][[:space:]]*True|weights_only[[:space:]]*=[[:space:]]*False|torch\.load\(|from_pretrained\(|hf_hub_download\(|snapshot_download\()
+H6-model-alias      (["'][a-z0-9./_-]*(gpt|claude|gemini|llama|mistral|model)[a-z0-9./_-]*[-:]latest["'])
 EOF
 
 # matched against removed lines only: a deleted check never shows up in a scan of what was added
