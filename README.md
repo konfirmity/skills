@@ -56,7 +56,7 @@ Skills load on demand: when a request matches a skill's description, the agent r
 
 | Skill | Use it when |
 | ----- | ----------- |
-| [`pr-security-review`](skills/pr-security-review/SKILL.md) | A pull request is about to merge and you want it checked for security, privacy and ethical problems, with a verdict of BLOCK, NEEDS APPROVAL or PASS, or INCOMPLETE when it could not review the whole change. Works on request or as a CI merge gate, and applies your project's own policies on top of a general baseline. |
+| [`pr-security-review`](skills/pr-security-review/SKILL.md) | A pull request is about to merge and you want it checked for security, privacy and ethical problems, with a verdict of BLOCK, NEEDS APPROVAL or PASS, or INCOMPLETE when it could not review the whole change. Covers web and API changes, AI agents and MCP servers. Works on request or as a CI merge gate, and applies your project's own policies on top of a general baseline. |
 
 ## Repository layout
 
